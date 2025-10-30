@@ -21,5 +21,4 @@ class GetCaseWithReportsResponse implements Response
      * @var GetCaseWithReportsResult $result
      */
     public $result;
-
 }

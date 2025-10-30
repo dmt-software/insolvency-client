@@ -21,5 +21,4 @@ class SearchReportsSinceResponse implements Response
      * @var SearchReportsSinceResult $result
      */
     public $result;
-
 }

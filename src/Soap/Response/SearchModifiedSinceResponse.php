@@ -21,5 +21,4 @@ class SearchModifiedSinceResponse implements Response
      * @var SearchModifiedSinceResult $result
      */
     public $result;
-
 }

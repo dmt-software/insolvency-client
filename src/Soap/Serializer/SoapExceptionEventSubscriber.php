@@ -22,12 +22,9 @@ use JMS\Serializer\EventDispatcher\PreDeserializeEvent;
  * 6. No reports from before 1 May 2010 are available
  * 7. The maximum interval between datetimeFrom and datetimeTo is one month
  */
-class SoapExceptionEventSubscriber implements EventSubscriberInterface
+final class SoapExceptionEventSubscriber implements EventSubscriberInterface
 {
-    /**
-     * {@inheritDoc}
-     */
-    public static function getSubscribedEvents()
+    public static function getSubscribedEvents(): iterable
     {
         return [
             [
@@ -39,7 +36,6 @@ class SoapExceptionEventSubscriber implements EventSubscriberInterface
     }
 
     /**
-     * @param PreDeserializeEvent $event
      * @throws Exception
      */
     public function toException(PreDeserializeEvent $event)
@@ -54,13 +50,20 @@ class SoapExceptionEventSubscriber implements EventSubscriberInterface
         }
 
         switch ($elements[0]) {
-            case 1: throw new NotFoundException('No results found');
-            case 6: throw new NotFoundException('No reports from before 1 May 2010 are available');
-            case 3: throw new ResponseException('To many results');
-            case 5: throw new ResponseException('Synchronisation will probably fail due to expired history-file');
-            case 4: throw new RequestException('Incorrect input');
-            case 7: throw new RequestException('The maximum interval between datetimeFrom and datetimeTo is one month');
-            default: throw new UnavailableException('Technical error while handling the request'); // includes 2
+            case 1:
+                throw new NotFoundException('No results found');
+            case 6:
+                throw new NotFoundException('No reports from before 1 May 2010 are available');
+            case 3:
+                throw new ResponseException('To many results');
+            case 5:
+                throw new ResponseException('Synchronisation will probably fail due to expired history-file');
+            case 4:
+                throw new RequestException('Incorrect input');
+            case 7:
+                throw new RequestException('The maximum interval between datetimeFrom and datetimeTo is one month');
+            default:
+                throw new UnavailableException('Technical error while handling the request'); // includes 2
         }
     }
 }

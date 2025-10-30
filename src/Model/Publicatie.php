@@ -65,5 +65,4 @@ class Publicatie implements PublicatieCode, RechtbankCode
      * @var string $publicerendeInstantieCode
      */
     public $publicerendeInstantieCode;
-
 }

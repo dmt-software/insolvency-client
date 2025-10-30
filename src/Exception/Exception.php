@@ -2,7 +2,9 @@
 
 namespace DMT\Insolvency\Exception;
 
-interface Exception
+use Throwable;
+
+interface Exception extends Throwable
 {
 
 }

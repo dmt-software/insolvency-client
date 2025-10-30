@@ -36,6 +36,4 @@ class PublicatieReference implements ConstructWithClientInterface
             return $client->getCase($this->publicatieKenmerk, true);
         };
     }
-
-
 }

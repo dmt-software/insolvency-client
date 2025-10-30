@@ -13,36 +13,15 @@ use GuzzleHttp\Psr7\Request as HttpRequest;
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Message\RequestFactoryInterface;
 
-/**
- * Class GetReportHandler
- */
-class GetReportHandler
+final readonly class GetReportHandler
 {
-    private Config $config;
-    private RequestHandler $requestHandler;
-    protected RequestFactoryInterface $requestFactory;
-
-    /**
-     * GetReportHandler constructor.
-     *
-     * @param RequestHandler $requestHandler
-     * @param Config $config
-     */
     public function __construct(
-        Config $config,
-        RequestHandler $requestHandler,
-        RequestFactoryInterface $requestFactory
+        private Config $config,
+        private RequestHandler $requestHandler,
     ) {
-        $this->config = $config;
-        $this->requestHandler = $requestHandler;
-        $this->requestFactory = $requestFactory;
     }
 
     /**
-     * Handle http request.
-     *
-     * @param GetReport $request
-     * @return GetReportResponse
      * @throws ClientExceptionInterface
      */
     public function handle(GetReport $request): GetReportResponse

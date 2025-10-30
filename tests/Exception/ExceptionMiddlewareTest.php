@@ -11,29 +11,23 @@ use DMT\Insolvency\Exception\UnavailableException;
 use DMT\Insolvency\Soap\Request;
 use GuzzleHttp\Exception\ConnectException;
 use JMS\Serializer\Exception\ObjectConstructionException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class ExceptionMiddlewareTest extends TestCase
 {
-    /**
-     * @dataProvider provideException
-     *
-     * @param \Exception $exception
-     * @param string $expected
-     *
-     * @throws Exception
-     */
-    public function testException(\Exception $exception, string $expected)
+    #[DataProvider(methodName: 'provideException')]
+    public function testException(\Exception $exception, string $expected): void
     {
         $this->expectException($expected);
 
         $middleware = new ExceptionMiddleware();
-        $middleware->execute(new Request\GetLastUpdate(), function () use ($exception) {
+        $middleware->execute(new Request\GetLastUpdate(), function () use ($exception): void {
             throw $exception;
         });
     }
 
-    public function provideException(): iterable
+    public static function provideException(): iterable
     {
         return [
             [new ConnectException('oops', new   \GuzzleHttp\Psr7\Request('POST', '/')), UnavailableException::class],

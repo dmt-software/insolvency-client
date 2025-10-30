@@ -21,5 +21,4 @@ class SearchNaturalPersonResponse implements Response
      * @var SearchNaturalPersonResult $result
      */
     public $result;
-
 }

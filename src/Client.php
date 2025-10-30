@@ -23,7 +23,6 @@ use DMT\Insolvency\Soap\Request;
 use DMT\Insolvency\Soap\Request as SoapRequest;
 use DMT\Insolvency\Soap\Response;
 use DMT\Insolvency\Soap\Serializer\SoapSerializer;
-use GuzzleHttp\Client as HttpClient;
 use JMS\Serializer\SerializerInterface;
 use League\Tactician\CommandBus;
 use League\Tactician\Handler\CommandHandlerMiddleware;
@@ -37,32 +36,18 @@ use Psr\Http\Message\RequestFactoryInterface;
 /**
  * Class Client
  */
-final class Client
+final readonly class Client
 {
-    private Config $config;
-    private ClientInterface $client;
-    private RequestFactoryInterface $requestFactory;
     private SerializerInterface $serializer;
     private CommandBus $commandBus;
 
-    /**
-     * @param Config $config
-     * @param ClientInterface $client
-     * @param RequestFactoryInterface $requestFactory
-     * @param SoapSerializer|null $serializer
-     */
     public function __construct(
-        Config                  $config,
-        ClientInterface         $client,
-        RequestFactoryInterface $requestFactory,
-        SoapSerializer          $serializer = null
-    )
-    {
-        $this->config = $config;
-        $this->client = $client;
-        $this->requestFactory = $requestFactory;
+        private Config $config,
+        private ClientInterface $client,
+        private RequestFactoryInterface $requestFactory,
+        SoapSerializer $serializer = null
+    ) {
         $this->serializer = $serializer ?? new SoapSerializer($this, $config);
-
         $this->commandBus = new CommandBus([
             new LockingMiddleware(),
             new ExceptionMiddleware(),
@@ -114,12 +99,11 @@ final class Client
      */
     public function searchNaturalPerson(
         DateTime $dateOfBirth = null,
-        string   $prefix = null,
-        string   $surname = null,
-        int      $houseNumber = null,
-        string   $postalCode = null
-    ): PublicatieLijst
-    {
+        string $prefix = null,
+        string $surname = null,
+        int $houseNumber = null,
+        string $postalCode = null
+    ): PublicatieLijst {
         $request = new Request\SearchNaturalPerson();
         $request->dateOfBirth = $dateOfBirth;
         $request->prefix = $prefix;
@@ -148,9 +132,8 @@ final class Client
         string $name = null,
         string $commercialRegisterID = null,
         string $postalCode = null,
-        int    $houseNumber = null
-    ): PublicatieLijst
-    {
+        int $houseNumber = null
+    ): PublicatieLijst {
         $request = new Request\SearchUndertaking();
         $request->name = $name;
         $request->commercialRegisterID = $commercialRegisterID;
@@ -200,7 +183,6 @@ final class Client
         $response = $this->process($request);
 
         return $response->result->report;
-
     }
 
     /**
@@ -300,26 +282,17 @@ final class Client
     }
 
     /**
-     * Process a request.
-     *
-     * @param Request|GetReport $request
-     *
-     * @return Response|GetReportResponse
      * @throws Exception
      */
-    private function process($request)
+    private function process(Request|GetReport $request): Response|GetReportResponse
     {
         return $this->commandBus->handle($request);
     }
 
-    /**
-     * @param string $request
-     * @return SoapHandler|object
-     * @internal
-     */
-    private function getHandler(string $request)
+    private function getHandler(string $request): SoapHandler|GetReportHandler
     {
         $exceptionMiddleware = new HttpExceptionMiddleware();
+
         if (!is_a($request, SoapRequest::class, true)) {
             return new GetReportHandler(
                 $this->config,
@@ -328,10 +301,9 @@ final class Client
             );
         }
 
-        $soapActionMiddleware =new SoapActionMiddleware();
         return new SoapHandler(
             $this->config,
-            new RequestHandler($this->client, $exceptionMiddleware, $soapActionMiddleware),
+            new RequestHandler($this->client, $exceptionMiddleware, new SoapActionMiddleware()),
             $this->requestFactory,
             $this->serializer
         );

@@ -13,6 +13,7 @@ use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -23,7 +24,7 @@ class ExceptionMiddlewareTest extends TestCase
     /**
      * Tests expected 200 OK response.
      */
-    public function testPassAlongValidResponse()
+    public function testPassAlongValidResponse(): void
     {
         $response = new Response();
 
@@ -42,13 +43,8 @@ class ExceptionMiddlewareTest extends TestCase
         $this->assertSame($response, $middleware->process(new Request('GET', '/'), $handler));
     }
 
-    /**
-     * @dataProvider provideResponse
-     *
-     * @param Response $response
-     * @param \Exception $exception
-     */
-    public function testThrowException(Response $response, \Exception $exception)
+    #[DataProvider(methodName: 'provideResponse')]
+    public function testThrowException(Response $response, \Exception $exception): void
     {
         $this->expectExceptionObject($exception);
 
@@ -67,10 +63,7 @@ class ExceptionMiddlewareTest extends TestCase
         $middleware->process(new Request('GET', '/'), $handler);
     }
 
-    /**
-     * @return iterable
-     */
-    public function provideResponse(): iterable
+    public static function provideResponse(): iterable
     {
         $response = new Response();
 

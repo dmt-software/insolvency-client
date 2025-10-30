@@ -11,6 +11,7 @@ use DMT\Insolvency\Soap\Response;
 use DMT\Insolvency\Soap\Serializer\SoapExceptionEventSubscriber;
 use JMS\Serializer\DeserializationContext;
 use JMS\Serializer\EventDispatcher\PreDeserializeEvent;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use SimpleXMLElement;
 
@@ -19,14 +20,8 @@ use SimpleXMLElement;
  */
 class SoapExceptionEventSubscriberTest extends TestCase
 {
-    /**
-     * @dataProvider provideException
-     *
-     * @param string $code
-     * @param \Exception $exception
-     * @throws Exception
-     */
-    public function testToException(string $code, \Exception $exception)
+    #[DataProvider(methodName: 'provideException')]
+    public function testToException(string $code, \Exception $exception): void
     {
         $this->expectExceptionObject($exception);
 
@@ -40,7 +35,7 @@ class SoapExceptionEventSubscriberTest extends TestCase
         $listener->toException($event);
     }
 
-    public function provideException(): iterable
+    public static function provideException(): iterable
     {
         return [
             ['1', new NotFoundException('No results found')],

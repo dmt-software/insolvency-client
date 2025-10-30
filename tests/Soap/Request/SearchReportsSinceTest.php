@@ -5,24 +5,21 @@ namespace DMT\Test\Insolvency\Soap\Request;
 use DMT\CommandBus\Validator\ValidationException;
 use DMT\CommandBus\Validator\ValidationMiddleware;
 use DMT\Insolvency\Soap\Request\SearchReportsSince;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class SearchReportsSinceTest extends TestCase
 {
-    /**
-     * @dataProvider provideRequest
-     *
-     * @param SearchReportsSince $request
-     */
-    public function testValidation(SearchReportsSince $request)
+    #[DataProvider(methodName: 'provideRequest')]
+    public function testValidation(SearchReportsSince $request): void
     {
         $this->expectException(ValidationException::class);
 
         $validation = new ValidationMiddleware();
-        $validation->execute($request, function () {});
+        $validation->execute($request, function (): void {});
     }
 
-    public function provideRequest(): iterable
+    public static function provideRequest(): iterable
     {
         $requests = [
             'empty request' => ['datetimeFrom'=> null, 'datetimeTo' => null],
@@ -31,11 +28,11 @@ class SearchReportsSinceTest extends TestCase
         ];
 
         foreach ($requests as $request) {
-            yield [$this->getRequest($request)];
+            yield [self::getRequest($request)];
         }
     }
 
-    protected function getRequest(array $requestData): SearchReportsSince
+    protected static function getRequest(array $requestData): SearchReportsSince
     {
         $request = new SearchReportsSince();
         foreach ($requestData as $property => $value) {

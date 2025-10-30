@@ -11,14 +11,8 @@ use DMT\Insolvency\Exception\UnavailableException;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 
-/**
- * Class ExceptionMiddleware
- */
 class ExceptionMiddleware implements MiddlewareInterface
 {
-    /**
-     * {@inheritDoc}
-     */
     public function process(RequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         $response = $handler->handle($request);

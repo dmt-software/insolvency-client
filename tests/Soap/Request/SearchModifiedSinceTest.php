@@ -12,11 +12,11 @@ class SearchModifiedSinceTest extends TestCase
     /**
      * Test empty modified since date.
      */
-    public function testValidation()
+    public function testValidation(): void
     {
         $this->expectException(ValidationException::class);
 
         $validation = new ValidationMiddleware();
-        $validation->execute(new SearchModifiedSince(), function () {});
+        $validation->execute(new SearchModifiedSince(), function (): void {});
     }
 }

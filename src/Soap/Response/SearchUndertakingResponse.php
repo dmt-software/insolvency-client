@@ -21,5 +21,4 @@ class SearchUndertakingResponse implements Response
      * @var SearchUndertakingResult $result
      */
     public $result;
-
 }

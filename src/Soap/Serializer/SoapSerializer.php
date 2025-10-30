@@ -24,44 +24,36 @@ use JMS\Serializer\SerializerBuilder;
 use JMS\Serializer\SerializerInterface;
 use Metadata\Cache\CacheInterface;
 
-/**
- * Class SoapSerializer
- */
-class SoapSerializer implements SerializerInterface
+final readonly class SoapSerializer implements SerializerInterface
 {
-    /** @var Serializer $serializer */
-    protected $serializer;
+    protected SerializerInterface $serializer;
 
-    /**
-     * SoapSerializer constructor.
-     *
-     * @param Config $config
-     * @param CacheInterface|null $metadataCache
-     * @param array|null $metadataDirs
-     */
-    public function __construct(Client $client, Config $config, CacheInterface $metadataCache = null, array $metadataDirs = null)
-    {
+    public function __construct(
+        Client $client,
+        Config $config,
+        CacheInterface $metadataCache = null,
+    ) {
         $builder = new SerializerBuilder();
 
         if ($metadataCache) {
             $builder->setMetadataCache($metadataCache);
         }
 
-        if ($metadataDirs) {
-            $builder->setMetadataDirs($metadataDirs);
-        }
-
         $this->serializer = $builder
-            ->setSerializationVisitor('soap', (new SoapSerializationVisitorFactory())->setSoapVersion(SoapNamespaceInterface::SOAP_1_2))
+            ->setSerializationVisitor(
+                'soap',
+                (new SoapSerializationVisitorFactory())
+                    ->setSoapVersion(SoapNamespaceInterface::SOAP_1_2)
+            )
             ->setDeserializationVisitor('soap', new SoapDeserializationVisitorFactory())
             ->setObjectConstructor(new ClientModelInstantiator($client))
             ->configureHandlers(
-                function(HandlerRegistry $registry) {
+                function (HandlerRegistry $registry): void {
                     $registry->registerSubscribingHandler(new SoapDateHandler());
                 }
             )
             ->configureListeners(
-                function (EventDispatcher $dispatcher) use ($config) {
+                function (EventDispatcher $dispatcher) use ($config): void {
                     $dispatcher->addSubscriber(new SoapExceptionEventSubscriber());
                     $dispatcher->addSubscriber(new SoapDateTimeSanitizerEventSubscriber());
                     $dispatcher->addSubscriber(new SoapMessageEventSubscriber());
@@ -74,34 +66,27 @@ class SoapSerializer implements SerializerInterface
     }
 
     /**
-     * Serialize client request.
-     *
      * @param Request $data
-     * @param string $format
-     * @param SerializationContext|null $context
-     * @param string|null $type
-     *
-     * @return string
      * @throws Exception
      */
-    public function serialize($data, string $format, ?SerializationContext $context = null, ?string $type = null): string
-    {
+    public function serialize(
+        $data,
+        string $format,
+        ?SerializationContext $context = null,
+        ?string $type = null
+    ): string {
         return $this->serializer->serialize($data, $format, $context, $type);
     }
 
     /**
-     * Deserialize client response.
-     *
-     * @param string $data
-     * @param string $type
-     * @param string $format
-     * @param DeserializationContext|null $context
-     *
-     * @return Response
      * @throws Exception
      */
-    public function deserialize(string $data, string $type, string $format, ?DeserializationContext $context = null): Response
-    {
+    public function deserialize(
+        string $data,
+        string $type,
+        string $format,
+        ?DeserializationContext $context = null
+    ): Response {
         return $this->serializer->deserialize($data, $type, $format, $context);
     }
 

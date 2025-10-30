@@ -12,11 +12,11 @@ class SearchRemovedSinceTest extends TestCase
     /**
      * Test empty removed since date.
      */
-    public function testValidation()
+    public function testValidation(): void
     {
         $this->expectException(ValidationException::class);
 
         $validation = new ValidationMiddleware();
-        $validation->execute(new SearchRemovedSince(), function () {});
+        $validation->execute(new SearchRemovedSince(), function (): void {});
     }
 }

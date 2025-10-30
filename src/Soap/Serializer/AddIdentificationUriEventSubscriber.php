@@ -7,25 +7,13 @@ use DMT\Insolvency\Model\Verslag;
 use JMS\Serializer\EventDispatcher\EventSubscriberInterface;
 use JMS\Serializer\EventDispatcher\ObjectEvent;
 
-/**
- * Class AddIdentificationUriEventSubscriber
- */
-class AddIdentificationUriEventSubscriber implements EventSubscriberInterface
+final readonly class AddIdentificationUriEventSubscriber implements EventSubscriberInterface
 {
-    private string $documentUri;
-
-    /**
-     * @param string|null $documentUri
-     */
-    public function __construct(string $documentUri)
+    public function __construct(private string $documentUri)
     {
-        $this->documentUri = $documentUri;
     }
 
-    /**
-     * @return array
-     */
-    public static function getSubscribedEvents()
+    public static function getSubscribedEvents(): iterable
     {
         return [
             [
@@ -37,11 +25,6 @@ class AddIdentificationUriEventSubscriber implements EventSubscriberInterface
         ];
     }
 
-    /**
-     * Add report uri.
-     *
-     * @param ObjectEvent $event
-     */
     public function addGetReportUri(ObjectEvent $event): void
     {
         /** @var Verslag $report */

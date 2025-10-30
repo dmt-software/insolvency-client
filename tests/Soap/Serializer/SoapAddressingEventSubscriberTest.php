@@ -18,7 +18,7 @@ class SoapAddressingEventSubscriberTest extends TestCase
     /**
      * Test soap addressing is added.
      */
-    public function testAddAddressing()
+    public function testAddAddressing(): void
     {
         $event = $this->getEvent();
         $xpath = new DOMXPath($event->getVisitor()->getDocument());

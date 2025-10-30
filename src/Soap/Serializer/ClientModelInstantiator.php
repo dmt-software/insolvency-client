@@ -9,23 +9,19 @@ use JMS\Serializer\DeserializationContext;
 use JMS\Serializer\Metadata\ClassMetadata;
 use JMS\Serializer\Visitor\DeserializationVisitorInterface;
 
-class ClientModelInstantiator implements ObjectConstructorInterface
+final readonly class ClientModelInstantiator implements ObjectConstructorInterface
 {
-    private Client $client;
-
-    /**
-     * @param Client $client
-     */
-    public function __construct(Client $client)
+    public function __construct(private Client $client)
     {
-        $this->client = $client;
     }
 
-    /**
-     * @inheritDoc
-     */
-    public function construct(DeserializationVisitorInterface $visitor, ClassMetadata $metadata, $data, array $type, DeserializationContext $context): ?object
-    {
+    public function construct(
+        DeserializationVisitorInterface $visitor,
+        ClassMetadata $metadata,
+        mixed $data,
+        array $type,
+        DeserializationContext $context
+    ): ?object {
         $params = [];
         if (is_a($metadata->name, ConstructWithClientInterface::class, true)) {
             $params = [$this->client];

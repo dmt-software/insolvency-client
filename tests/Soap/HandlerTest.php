@@ -22,7 +22,7 @@ class HandlerTest extends TestCase
     /**
      * Test soap handler.
      */
-    public function testHandle()
+    public function testHandle(): void
     {
         $expected = (new \DateTime())->format('Y-m-dP');
         $httpClient = new HttpClient([
@@ -35,7 +35,7 @@ class HandlerTest extends TestCase
         $reflection = new ReflectionClass(Client::class);
         $client = $reflection->newInstanceWithoutConstructor();
 
-        $config = new Config(['user' => 'user', 'password' => 'secret123']);
+        $config = new Config(user:'user', password: 'secret123');
         $handler = new Handler(
             $config,
             new RequestHandler($httpClient),

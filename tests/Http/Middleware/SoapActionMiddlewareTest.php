@@ -23,7 +23,7 @@ class SoapActionMiddlewareTest extends TestCase
     /**
      * Test adding SOAPAction from wsa.Action.
      */
-    public function testSetSoapAction()
+    public function testSetSoapAction(): void
     {
         $stack = HandlerStack::create(
             new MockHandler([
@@ -58,7 +58,7 @@ class SoapActionMiddlewareTest extends TestCase
     /**
      * Test malformed request can not add SOAPAction.
      */
-    public function testSetSoapActionFails()
+    public function testSetSoapActionFails(): void
     {
         $this->expectExceptionObject(
             new RequestException(
@@ -74,7 +74,7 @@ class SoapActionMiddlewareTest extends TestCase
 
         $request = new Request('POST', '', ['Content-Type' => 'text/xml; charset=utf-8'], $xml);
 
-        $handler = new RequestHandler($this->getMockForAbstractClass(ClientInterface::class));
+        $handler = new RequestHandler($this->getMockBuilder(ClientInterface::class)->getMock());
 
         $middleware = new SoapActionMiddleware();
 

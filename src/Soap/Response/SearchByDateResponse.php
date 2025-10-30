@@ -21,5 +21,4 @@ class SearchByDateResponse implements Response
      * @var SearchByDateResult $result
      */
     public $result;
-
 }

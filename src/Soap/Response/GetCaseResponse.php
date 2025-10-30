@@ -21,5 +21,4 @@ class GetCaseResponse implements Response
      * @var GetCaseResult $result
      */
     public $result;
-
 }

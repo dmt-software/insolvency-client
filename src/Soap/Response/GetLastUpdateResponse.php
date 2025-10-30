@@ -21,5 +21,4 @@ class GetLastUpdateResponse implements Response
      * @var GetLastUpdateResult $result
      */
     public $result;
-
 }

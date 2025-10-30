@@ -11,30 +11,20 @@ use JMS\Serializer\Exception\Exception as SerializerException;
 use League\Tactician\Middleware;
 use Psr\Http\Client\ClientExceptionInterface;
 
-/**
- * Class ExceptionMiddleware
- */
 class ExceptionMiddleware implements Middleware
 {
     /**
      * @param Request|GetReport $command
-     * @param callable $next
-     * @return Response|GetReportResponse
      * @throws Exception
      */
-    public function execute($command, callable $next)
+    public function execute($command, callable $next): Response|GetReportResponse
     {
         try {
-            /** @var Response|GetReportResponse $response */
             return $next($command);
-        } catch (Exception $exception) {
-            throw $exception;
-        } catch (ClientExceptionInterface $exception) {
+        } catch (ClientExceptionInterface|SerializerException $exception) {
             throw new UnavailableException($exception->getMessage(), 0, $exception);
         } catch (ValidationException $exception) {
             throw new RequestException($exception->getMessage(), 0, $exception);
-        } catch (SerializerException $exception) {
-            throw new UnavailableException($exception->getMessage(), 0, $exception);
         }
     }
 }

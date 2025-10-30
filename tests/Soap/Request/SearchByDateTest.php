@@ -2,27 +2,25 @@
 
 namespace DMT\Test\Insolvency\Soap\Request;
 
+use DateTime;
 use DMT\CommandBus\Validator\ValidationException;
 use DMT\CommandBus\Validator\ValidationMiddleware;
 use DMT\Insolvency\Soap\Request\SearchByDate;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class SearchByDateTest extends TestCase
 {
-    /**
-     * @dataProvider provideRequest
-     *
-     * @param SearchByDate $request
-     */
-    public function testValidation(SearchByDate $request)
+    #[DataProvider(methodName: 'provideRequest')]
+    public function testValidation(SearchByDate $request): void
     {
         $this->expectException(ValidationException::class);
 
         $validation = new ValidationMiddleware();
-        $validation->execute($request, function () {});
+        $validation->execute($request, function (): void {});
     }
 
-    public function provideRequest(): iterable
+    public static function provideRequest(): iterable
     {
         $requests = [
             'empty request' => [],
@@ -33,16 +31,16 @@ class SearchByDateTest extends TestCase
         ];
 
         foreach ($requests as $request) {
-            yield [$this->getRequest($request)];
+            yield [self::getRequest($request)];
         }
     }
 
-    protected function getRequest(array $requestData): SearchByDate
+    protected static function getRequest(array $requestData): SearchByDate
     {
         $request = new SearchByDate();
         foreach ($requestData as $property => $value) {
             if ($property === 'date' && $value) {
-                $value = new \DateTime($value);
+                $value = new DateTime($value);
             }
             $request->{$property} = $value;
         }

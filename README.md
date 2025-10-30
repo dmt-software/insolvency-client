@@ -24,9 +24,9 @@ use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
  
 $client = new Client(
-    new Config([
-        'user' => '{{ username }}',
-        'password' => '{{ password }}'
+    new Config(
+        user: '{{ username }}',
+        password: '{{ password }}'
     ]),
     /** @var ClientInterface $httpClient */
     $httpClient,

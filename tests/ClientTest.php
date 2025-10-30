@@ -33,7 +33,7 @@ class ClientTest extends TestCase
         );
 
         return new Client(
-            new Config(['user' => 'user', 'password' => 'pass']),
+            new Config(user:'user', password: 'pass'),
             new HttpClient([
                 'handler' => HandlerStack::create(
                     new MockHandler($responses)
@@ -43,14 +43,14 @@ class ClientTest extends TestCase
         );
     }
 
-    public function testGetCase()
+    public function testGetCase(): void
     {
         $client = $this->getClient(__DIR__ . '/data/GetCase.xml');
 
         $this->assertInstanceOf(Insolvente::class, $client->getCase('16.mne.23.100.F.1300.1.00'));
     }
 
-    public function testGetCaseWithReports()
+    public function testGetCaseWithReports(): void
     {
         $client = $this->getClient(__DIR__ . '/data/GetCaseWithReports.xml', __DIR__ . '/data/GetReport.pdf');
 
@@ -58,21 +58,21 @@ class ClientTest extends TestCase
         $this->assertInstanceOf(Document::class, $insolvente->beschikbareVerslagen->verslag[0]->report);
     }
 
-    public function testGetReport()
+    public function testGetReport(): void
     {
         $client = $this->getClient(__DIR__ . '/data/GetReport.pdf');
 
         $this->assertInstanceOf(Document::class, $client->getReport('13_ams_16_999_F_V_00'));
     }
 
-    public function testGetLastUpdate()
+    public function testGetLastUpdate(): void
     {
         $client = $this->getClient(__DIR__ . '/data/GetLastUpdate.xml');
 
         $this->assertInstanceOf(LastUpdate::class, $client->getLastUpdate());
     }
 
-    public function testSearchByDate()
+    public function testSearchByDate(): void
     {
         $client = $this->getClient(__DIR__ . '/data/SearchByDate.xml', __DIR__ . '/data/GetCaseWithReports.xml');
 
@@ -82,7 +82,7 @@ class ClientTest extends TestCase
         $this->assertInstanceOf(Insolvente::class, $publicatieLijst->publicaties[0]->insolvente);
     }
 
-    public function testSearchInsolvencyId()
+    public function testSearchInsolvencyId(): void
     {
         $client = $this->getClient(__DIR__ . '/data/SearchInsolvencyID.xml', __DIR__ . '/data/GetCaseWithReports.xml');
 
@@ -90,7 +90,7 @@ class ClientTest extends TestCase
         $this->assertInstanceOf(Insolvente::class, $publicatieLijst->publicaties[0]->insolvente);
     }
 
-    public function testSearchNaturalPerson()
+    public function testSearchNaturalPerson(): void
     {
         $client = $this->getClient(__DIR__ . '/data/SearchNaturalPerson.xml', __DIR__ . '/data/GetCaseWithReports.xml');
 
@@ -100,7 +100,7 @@ class ClientTest extends TestCase
         $this->assertInstanceOf(Insolvente::class, $publicatieLijst->publicaties[0]->insolvente);
     }
 
-    public function testSearchUndertaking()
+    public function testSearchUndertaking(): void
     {
         $client = $this->getClient(__DIR__ . '/data/SearchUndertaking.xml', __DIR__ . '/data/GetCaseWithReports.xml');
 
@@ -110,7 +110,7 @@ class ClientTest extends TestCase
         $this->assertInstanceOf(Insolvente::class, $publicatieLijst->publicaties[0]->insolvente);
     }
 
-    public function testSearchModifiedSince()
+    public function testSearchModifiedSince(): void
     {
         $client = $this->getClient(__DIR__ . '/data/SearchModifiedSince.xml', __DIR__ . '/data/GetCaseWithReports.xml');
 
@@ -120,7 +120,7 @@ class ClientTest extends TestCase
         $this->assertInstanceOf(Insolvente::class, $publicatieLijst->publicaties[0]->insolvente);
     }
 
-    public function testSearchRemovedSince()
+    public function testSearchRemovedSince(): void
     {
         $client = $this->getClient(__DIR__ . '/data/SearchRemovedSince.xml');
 
@@ -130,7 +130,7 @@ class ClientTest extends TestCase
         );
     }
 
-    public function testSearchReportsSince()
+    public function testSearchReportsSince(): void
     {
         $client = $this->getClient(__DIR__ . '/data/SearchReportsSince.xml', __DIR__ . '/data/GetCaseWithReports.xml');
 

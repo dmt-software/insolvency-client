@@ -173,5 +173,4 @@ class Insolvente
      * @var \DateTime $eindeVindbaarheid
      */
     public $eindeVindbaarheid;
-
 }

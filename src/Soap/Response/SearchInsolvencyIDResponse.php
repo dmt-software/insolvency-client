@@ -21,5 +21,4 @@ class SearchInsolvencyIDResponse implements Response
      * @var SearchInsolvencyIDResult $result
      */
     public $result;
-
 }

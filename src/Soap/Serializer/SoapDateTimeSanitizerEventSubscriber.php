@@ -2,19 +2,14 @@
 
 namespace DMT\Insolvency\Soap\Serializer;
 
+use Exception;
 use JMS\Serializer\EventDispatcher\EventSubscriberInterface;
 use JMS\Serializer\EventDispatcher\PreDeserializeEvent;
 use JMS\Serializer\Exception\RuntimeException;
 
-/**
- * Class SoapDateTimeSanitizerEventSubscriber
- */
-class SoapDateTimeSanitizerEventSubscriber implements EventSubscriberInterface
+final class SoapDateTimeSanitizerEventSubscriber implements EventSubscriberInterface
 {
-    /**
-     * {@inheritDoc}
-     */
-    public static function getSubscribedEvents()
+    public static function getSubscribedEvents(): iterable
     {
         return [
             [
@@ -28,10 +23,9 @@ class SoapDateTimeSanitizerEventSubscriber implements EventSubscriberInterface
     /**
      * Fix the datetime format, before it is deserialized.
      *
-     * @param PreDeserializeEvent $event
      * @throws RuntimeException
      */
-    public function sanitizeDateTime(PreDeserializeEvent $event)
+    public function sanitizeDateTime(PreDeserializeEvent $event): void
     {
         if ($event->getType()['name'] !== 'DateTime' || empty($event->getData())) {
             return;
@@ -45,7 +39,7 @@ class SoapDateTimeSanitizerEventSubscriber implements EventSubscriberInterface
             );
 
             $event->setData($element->attributes()['attr']);
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             throw new RuntimeException(sprintf('"%s" is not a datetime', $event->getData()[0]));
         }
     }

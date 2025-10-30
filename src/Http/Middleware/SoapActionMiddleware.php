@@ -5,17 +5,16 @@ namespace DMT\Insolvency\Http\Middleware;
 use DMT\Http\Client\MiddlewareInterface;
 use DMT\Http\Client\RequestHandlerInterface;
 use DMT\Insolvency\Exception\RequestException;
+use Exception;
+use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use SimpleXMLElement;
 
-/**
- * Class SoapActionMiddleware
- */
 class SoapActionMiddleware implements MiddlewareInterface
 {
     /**
-     * {@inheritDoc}
+     * @throws ClientExceptionInterface|Exception
      */
     public function process(RequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
@@ -23,10 +22,7 @@ class SoapActionMiddleware implements MiddlewareInterface
     }
 
     /**
-     * @param RequestInterface $request
-     *
-     * @return RequestInterface
-     * @throws RequestException
+     * @throws RequestException|Exception
      */
     private function withSoapHeader(RequestInterface $request): RequestInterface
     {

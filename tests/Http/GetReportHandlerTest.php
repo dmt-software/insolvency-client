@@ -21,7 +21,7 @@ class GetReportHandlerTest extends TestCase
     /**
      * Test handler.
      */
-    public function testHandle()
+    public function testHandle(): void
     {
         $client = new HttpClient([
             'handler' => HandlerStack::create(
@@ -33,7 +33,7 @@ class GetReportHandlerTest extends TestCase
         $getReport->reportId = '';
 
         $handler = new GetReportHandler(
-            new Config(['user' => 'user', 'password' => 'pass']),
+            new Config(user:'user', password: 'pass'),
             new RequestHandler($client),
             new HttpFactory()
         );
@@ -47,7 +47,7 @@ class GetReportHandlerTest extends TestCase
     /**
      * Test http client failure.
      */
-    public function testHandleFailure()
+    public function testHandleFailure(): void
     {
         $this->expectException(ClientExceptionInterface::class);
 
@@ -61,7 +61,7 @@ class GetReportHandlerTest extends TestCase
         $getReport->reportId = '';
 
         $handler = new GetReportHandler(
-            new Config(['user' => 'user', 'password' => 'pass']),
+            new Config(user:'user', password: 'pass'),
             new RequestHandler($client),
             new HttpFactory()
         );
