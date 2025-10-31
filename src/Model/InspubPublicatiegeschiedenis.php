@@ -4,28 +4,17 @@ namespace DMT\Insolvency\Model;
 
 use JMS\Serializer\Annotation as JMS;
 
-/**
- * Class InspubPublicatiegeschiedenis
- *
- * @JMS\XmlNamespace("http://www.rechtspraak.nl/namespaces/inspubber01")
- * @JMS\XmlRoot("inspubPublicatiegeschiedenis", namespace="http://www.rechtspraak.nl/namespaces/inspubber01")
- */
+#[JMS\XmlNamespace('http://www.rechtspraak.nl/namespaces/inspubber01')]
+#[JMS\XmlRoot('inspubPublicatiegeschiedenis', namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
 class InspubPublicatiegeschiedenis
 {
-    /**
-     * @JMS\Type("array<DMT\Insolvency\Model\Publicatie>")
-     * @JMS\XmlList(inline=true, entry="publicatie", namespace="http://www.rechtspraak.nl/namespaces/inspubber01")
-     *
-     * @var Publicatie[] $publicatie
-     */
-    public $publicatie;
+    /** @var array<Publicatie> $publicatie */
+    #[JMS\Type('array<DMT\Insolvency\Model\Publicatie>')]
+    #[JMS\XmlList(entry: 'publicatie', inline: true, namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+    public array $publicatie;
 
-    /**
-     * @JMS\SerializedName("instroomLegacy")
-     * @JMS\Type("bool")
-     * @JMS\XmlElement(cdata=false, namespace="http://www.rechtspraak.nl/namespaces/inspubber01")
-     *
-     * @var bool $instroomLegacy
-     */
-    public $instroomLegacy;
+    #[JMS\SerializedName('instroomLegacy')]
+    #[JMS\Type('bool')]
+    #[JMS\XmlElement(cdata: false, namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+    public null|bool $instroomLegacy = null;
 }

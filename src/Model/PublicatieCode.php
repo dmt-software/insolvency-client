@@ -67,7 +67,7 @@ interface PublicatieCode
 
     /**
      * Admission to debt restructuring on [date] and verification meeting with hearing on
-     * agreement on [date] at [time]*/
+     * agreement on [date] at [time] */
     public const PUBLICATION_CODE_2303 = '2303';
     /** Conversion of bankruptcy into debt restructuring on [date] */
     public const PUBLICATION_CODE_2304 = '2304';

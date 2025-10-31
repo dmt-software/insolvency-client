@@ -2,38 +2,27 @@
 
 namespace DMT\Insolvency\Model;
 
+use Closure;
 use DMT\Insolvency\Client;
 use JMS\Serializer\Annotation as JMS;
 
-/**
- * Class PublicatieReference
- *
- * @JMS\XmlNamespace("http://www.rechtspraak.nl/namespaces/cir01")
- * @JMS\XmlRoot("publicatieKenmerk", namespace="http://www.rechtspraak.nl/namespaces/inspubber01")
- */
+#[JMS\XmlNamespace('http://www.rechtspraak.nl/namespaces/cir01')]
+#[JMS\XmlRoot('publicatieKenmerk', namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
 class PublicatieReference implements ConstructWithClientInterface
 {
     use LazyLoadingPropertyTrait;
 
-    /**
-     * @JMS\Type("string")
-     * @JMS\XmlValue()
-     *
-     * @var string $publicatieKenmerk
-     */
-    public $publicatieKenmerk;
+    #[JMS\Type('string')]
+    #[JMS\XmlValue]
+    public null|string $publicatieKenmerk = null;
 
-    /**
-     * @JMS\ReadOnlyProperty()
-     *
-     * @var Insolvente $insolvente
-     */
-    private $insolvente;
+    #[JMS\ReadOnlyProperty]
+    private null|Closure|Insolvente $insolvente;
 
     public function __construct(Client $client)
     {
-        $this->insolvente = function () use ($client) {
-            return $client->getCase($this->publicatieKenmerk, true);
-        };
+        $this->insolvente = fn() => $this->publicatieKenmerk
+            ? $client->getCase($this->publicatieKenmerk, true)
+            : null;
     }
 }

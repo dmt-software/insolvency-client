@@ -2,96 +2,57 @@
 
 namespace DMT\Insolvency\Model;
 
+use Closure;
+use DateTime;
 use DMT\Insolvency\Client;
 use JMS\Serializer\Annotation as JMS;
 
-/**
- * Class Verslag
- *
- * @JMS\XmlNamespace("http://www.rechtspraak.nl/namespaces/inspubber01")
- * @JMS\XmlRoot("verslag", namespace="http://www.rechtspraak.nl/namespaces/inspubber01")
- */
+#[JMS\XmlNamespace('http://www.rechtspraak.nl/namespaces/inspubber01')]
+#[JMS\XmlRoot('verslag', namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
 class Verslag implements ConstructWithClientInterface
 {
     use LazyLoadingPropertyTrait;
 
-    /**
-     * @JMS\SerializedName("insolventienummer")
-     * @JMS\Type("string")
-     * @JMS\XmlElement(cdata=false, namespace="http://www.rechtspraak.nl/namespaces/inspubber01")
-     *
-     * @var string $insolventienummer
-     */
-    public $insolventienummer;
+    #[JMS\SerializedName('insolventienummer')]
+    #[JMS\Type('string')]
+    #[JMS\XmlElement(cdata: false, namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+    public null|string $insolventienummer = null;
 
-    /**
-     * @JMS\SerializedName("rechtbank")
-     * @JMS\Type("string")
-     * @JMS\XmlElement(cdata=false, namespace="http://www.rechtspraak.nl/namespaces/inspubber01")
-     *
-     * @var string $rechtbank
-     */
-    public $rechtbank;
+    #[JMS\SerializedName('rechtbank')]
+    #[JMS\Type('string')]
+    #[JMS\XmlElement(cdata: false, namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+    public null|string $rechtbank = null;
 
-    /**
-     * @JMS\SerializedName("publicatiedatumVerslag")
-     * @JMS\Type("DateTime<'Y-m-d\TH:i:sP'>")
-     * @JMS\XmlElement(cdata=false, namespace="http://www.rechtspraak.nl/namespaces/inspubber01")
-     *
-     * @var \DateTime $publicatiedatumVerslag
-     */
-    public $publicatiedatumVerslag;
+    #[JMS\SerializedName('publicatiedatumVerslag')]
+    #[JMS\Type("DateTime<'Y-m-d\\TH:i:sP'>")]
+    #[JMS\XmlElement(cdata: false, namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+    public null|DateTime $publicatiedatumVerslag = null;
 
-    /**
-     * @JMS\SerializedName("kenmerk")
-     * @JMS\Type("string")
-     * @JMS\XmlElement(cdata=false, namespace="http://www.rechtspraak.nl/namespaces/inspubber01")
-     *
-     * @var string $kenmerk
-     */
-    public $kenmerk;
+    #[JMS\SerializedName('kenmerk')]
+    #[JMS\Type('string')]
+    #[JMS\XmlElement(cdata: false, namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+    public null|string $kenmerk = null;
 
-    /**
-     * @JMS\SerializedName("titel")
-     * @JMS\Type("string")
-     * @JMS\XmlElement(cdata=false, namespace="http://www.rechtspraak.nl/namespaces/inspubber01")
-     *
-     * @var string $titel
-     */
-    public $titel;
+    #[JMS\SerializedName('titel')]
+    #[JMS\Type('string')]
+    #[JMS\XmlElement(cdata: false, namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+    public null|string $titel = null;
 
-    /**
-     * @JMS\SerializedName("eindverslag")
-     * @JMS\Type("bool")
-     * @JMS\XmlElement(cdata=false, namespace="http://www.rechtspraak.nl/namespaces/inspubber01")
-     *
-     * @var bool $eindverslag
-     */
-    public $eindverslag;
+    #[JMS\SerializedName('eindverslag')]
+    #[JMS\Type('bool')]
+    #[JMS\XmlElement(cdata: false, namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+    public null|bool $eindverslag = null;
 
-    /**
-     * @JMS\SerializedName("uri")
-     * @JMS\Type("string")
-     * @JMS\XmlAttribute()
-     *
-     * @var string $uri
-     */
-    public $uri;
+    #[JMS\SerializedName('uri')]
+    #[JMS\Type('string')]
+    #[JMS\XmlAttribute]
+    public null|string $uri = null;
 
-    /**
-     * @JMS\ReadOnlyProperty()
-     *
-     * @var Document|null $report
-     */
-    private $report;
+    #[JMS\ReadOnlyProperty]
+    private null|Closure|Document $report;
 
     public function __construct(Client $client)
     {
-        $this->report = function () use ($client) {
-            if (!$this->kenmerk) {
-                return null;
-            }
-            return $client->getReport($this->kenmerk);
-        };
+        $this->report = $this->kenmerk ? $client->getReport($this->kenmerk) : null;
     }
 }
