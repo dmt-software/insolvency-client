@@ -5,8 +5,8 @@ namespace DMT\Insolvency\Model;
 use DateTime;
 use JMS\Serializer\Annotation as JMS;
 
-#[JMS\XmlNamespace('http://www.rechtspraak.nl/namespaces/updateWs')]
-#[JMS\XmlRoot('lastUpdate', namespace: 'http://www.rechtspraak.nl/namespaces/updateWs')]
+#[JMS\XmlNamespace(uri: 'http://www.rechtspraak.nl/namespaces/updateWs')]
+#[JMS\XmlRoot(name: 'lastUpdate', namespace: 'http://www.rechtspraak.nl/namespaces/updateWs')]
 class LastUpdate
 {
     #[JMS\SerializedName('lastUpdateDate')]

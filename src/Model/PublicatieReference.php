@@ -6,8 +6,9 @@ use Closure;
 use DMT\Insolvency\Client;
 use JMS\Serializer\Annotation as JMS;
 
-#[JMS\XmlNamespace('http://www.rechtspraak.nl/namespaces/cir01')]
-#[JMS\XmlRoot('publicatieKenmerk', namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+#[JMS\XmlNamespace(uri: 'http://www.rechtspraak.nl/namespaces/cir01')]
+#[JMS\XmlRoot(name: 'publicatieKenmerk', namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+/** @property null|Insolvente $insolvente */
 class PublicatieReference implements ConstructWithClientInterface
 {
     use LazyLoadingPropertyTrait;

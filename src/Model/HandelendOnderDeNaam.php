@@ -4,8 +4,8 @@ namespace DMT\Insolvency\Model;
 
 use JMS\Serializer\Annotation as JMS;
 
-#[JMS\XmlNamespace('http://www.rechtspraak.nl/namespaces/inspubber01')]
-#[JMS\XmlRoot('handelendOnderDeNaam', namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+#[JMS\XmlNamespace(uri: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+#[JMS\XmlRoot(name: 'handelendOnderDeNaam', namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
 class HandelendOnderDeNaam extends InspubHandelendOnderDeNaamElem
 {
     #[JMS\SerializedName('voorheen')]

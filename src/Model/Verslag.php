@@ -7,8 +7,9 @@ use DateTime;
 use DMT\Insolvency\Client;
 use JMS\Serializer\Annotation as JMS;
 
-#[JMS\XmlNamespace('http://www.rechtspraak.nl/namespaces/inspubber01')]
-#[JMS\XmlRoot('verslag', namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+#[JMS\XmlNamespace(uri: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+#[JMS\XmlRoot(name: 'verslag', namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+/** @property null|Document $report */
 class Verslag implements ConstructWithClientInterface
 {
     use LazyLoadingPropertyTrait;
@@ -53,6 +54,6 @@ class Verslag implements ConstructWithClientInterface
 
     public function __construct(Client $client)
     {
-        $this->report = $this->kenmerk ? $client->getReport($this->kenmerk) : null;
+        $this->report = fn() => $this->kenmerk ? $client->getReport($this->kenmerk) : null;
     }
 }

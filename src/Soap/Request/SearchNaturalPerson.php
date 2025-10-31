@@ -2,64 +2,39 @@
 
 namespace DMT\Insolvency\Soap\Request;
 
+use DateTime;
 use DMT\Insolvency\Soap\Request;
 use JMS\Serializer\Annotation as JMS;
 use Symfony\Component\Validator\Constraints as Assert;
 
-/**
- * Class SearchNaturalPerson
- *
- * @JMS\XmlNamespace("http://www.rechtspraak.nl/namespaces/cir01")
- * @JMS\XmlRoot("searchNaturalPerson", namespace="http://www.rechtspraak.nl/namespaces/cir01")
- */
+#[JMS\XmlNamespace(uri: 'http://www.rechtspraak.nl/namespaces/cir01')]
+#[JMS\XmlRoot(name: 'searchNaturalPerson', namespace: 'http://www.rechtspraak.nl/namespaces/cir01')]
 class SearchNaturalPerson implements Request
 {
-    /**
-     * @JMS\SerializedName("dateOfBirth")
-     * @JMS\Type("DateTime<'Y-m-d'>")
-     * @JMS\XmlElement(cdata=false)
-     *
-     * @var \DateTime $dateOfBirth
-     */
-    public $dateOfBirth;
+    #[JMS\SerializedName('dateOfBirth')]
+    #[JMS\Type("DateTime<'Y-m-d'>")]
+    #[JMS\XmlElement(cdata: false)]
+    public null|DateTime $dateOfBirth = null;
 
-    /**
-     * @JMS\SerializedName("prefix")
-     * @JMS\Type("string")
-     * @JMS\XmlElement(cdata=false)
-     *
-     * @var string $prefix
-     */
-    public $prefix;
+    #[JMS\SerializedName('prefix')]
+    #[JMS\Type('string')]
+    #[JMS\XmlElement(cdata: false)]
+    public null|string $prefix = null;
 
-    /**
-     * @JMS\SerializedName("surname")
-     * @JMS\Type("string")
-     * @JMS\XmlElement(cdata=false)
-     *
-     * @var string $surname
-     */
-    public $surname;
+    #[JMS\SerializedName('surname')]
+    #[JMS\Type('string')]
+    #[JMS\XmlElement(cdata: false)]
+    public null|string $surname = null;
 
-    /**
-     * @Assert\PositiveOrZero
-     *
-     * @JMS\SerializedName("houseNumber")
-     * @JMS\Type("string")
-     * @JMS\XmlElement(cdata=false)
-     *
-     * @var int $houseNumber
-     */
-    public $houseNumber;
+    #[JMS\SerializedName('houseNumber')]
+    #[JMS\Type('string')]
+    #[JMS\XmlElement(cdata: false)]
+    #[Assert\PositiveOrZero]
+    public null|int $houseNumber = null;
 
-    /**
-     * @Assert\Regex("~[1-9][0-9]{3}[A-Z]{2}~")
-     *
-     * @JMS\SerializedName("postalCode")
-     * @JMS\Type("string")
-     * @JMS\XmlElement(cdata=false)
-     *
-     * @var string $postalCode
-     */
-    public $postalCode;
+    #[JMS\SerializedName('postalCode')]
+    #[JMS\Type('string')]
+    #[JMS\XmlElement(cdata: false)]
+    #[Assert\Regex('~[1-9][0-9]{3}[A-Z]{2}~')]
+    public null|string $postalCode = null;
 }

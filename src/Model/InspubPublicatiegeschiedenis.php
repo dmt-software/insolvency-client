@@ -4,8 +4,8 @@ namespace DMT\Insolvency\Model;
 
 use JMS\Serializer\Annotation as JMS;
 
-#[JMS\XmlNamespace('http://www.rechtspraak.nl/namespaces/inspubber01')]
-#[JMS\XmlRoot('inspubPublicatiegeschiedenis', namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+#[JMS\XmlNamespace(uri: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+#[JMS\XmlRoot(name: 'inspubPublicatiegeschiedenis', namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
 class InspubPublicatiegeschiedenis
 {
     /** @var array<Publicatie> $publicatie */

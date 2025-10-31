@@ -7,8 +7,8 @@ use JMS\Serializer\Annotation as JMS;
 /**
  * Class Handelsadressen
  */
-#[JMS\XmlNamespace('http://www.rechtspraak.nl/namespaces/inspubber01')]
-#[JMS\XmlRoot('handelsadressen', namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+#[JMS\XmlNamespace(uri: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+#[JMS\XmlRoot(name: 'handelsadressen', namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
 class Handelsadressen
 {
 

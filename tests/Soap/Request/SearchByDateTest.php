@@ -27,7 +27,7 @@ class SearchByDateTest extends TestCase
             'empty date'    => ['date' => null, 'court' => '41'],
             'empty court'   => ['date' => '2021-05-10', 'court' => null],
             'illegal court' => ['date' => '2021-05-10', 'court' => '432'],
-            'unknown publication type' => ['date' => '2021-05-10', 'court' => '02', 'pubType' => '?'],
+            'unknown publication type' => ['date' => '2021-05-10', 'court' => '02', 'pubType' => ['?']],
         ];
 
         foreach ($requests as $request) {

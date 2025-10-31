@@ -4,8 +4,8 @@ namespace DMT\Insolvency\Model;
 
 use JMS\Serializer\Annotation as JMS;
 
-#[JMS\XmlNamespace('http://www.rechtspraak.nl/namespaces/inspubber01')]
-#[JMS\XmlRoot('adres', namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+#[JMS\XmlNamespace(uri: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+#[JMS\XmlRoot(name: 'adres', namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
 class Adres extends InspubAdresInsolvente implements AdresType
 {
     #[JMS\SerializedName('adresType')]
