@@ -14,8 +14,12 @@ class PublicatieLijst
     #[JMS\XmlAttribute]
     public null|DateTime $extractiedatum = null;
 
-    /** @var array<PublicatieReference> $publicaties */
     #[JMS\Type('array<DMT\Insolvency\Model\PublicatieReference>')]
-    #[JMS\XmlList(entry: 'publicatieKenmerk', inline: true, namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+    #[JMS\XmlList(
+        entry: 'publicatieKenmerk',
+        inline: true,
+        namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01'
+    )]
+    /** @var array<PublicatieReference> $publicaties */
     public null|array $publicaties = null;
 }

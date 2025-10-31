@@ -20,7 +20,7 @@ class SoapDateTimeSanitizerEventSubscriberTest extends TestCase
         $event = new PreDeserializeEvent(
             new DeserializationContext(),
             new SimpleXMLElement("<date>{$date}</date>"),
-            ['name' =>'DateTime', 'params' => [$format]]
+            ['name' => 'DateTime', 'params' => [$format]]
         );
 
         $this->assertSame($date, (string)$event->getData());

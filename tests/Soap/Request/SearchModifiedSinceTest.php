@@ -17,6 +17,7 @@ class SearchModifiedSinceTest extends TestCase
         $this->expectException(ValidationException::class);
 
         $validation = new ValidationMiddleware();
-        $validation->execute(new SearchModifiedSince(), function (): void {});
+        $validation->execute(new SearchModifiedSince(), function (): void {
+        });
     }
 }

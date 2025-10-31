@@ -51,7 +51,8 @@ class HandlerTest extends TestCase
 
     protected function getXmlResponse(string $date): string
     {
-        return sprintf('
+        return sprintf(
+            '
             <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
                 <soap:Body>
                     <GetLastUpdateResponse xmlns="http://www.rechtspraak.nl/namespaces/cir01">

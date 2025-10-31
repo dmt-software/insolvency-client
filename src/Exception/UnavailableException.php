@@ -11,5 +11,4 @@ use RuntimeException;
  */
 class UnavailableException extends RuntimeException implements Exception
 {
-
 }

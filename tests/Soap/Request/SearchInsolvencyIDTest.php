@@ -16,7 +16,8 @@ class SearchInsolvencyIDTest extends TestCase
         $this->expectException(ValidationException::class);
 
         $validation = new ValidationMiddleware();
-        $validation->execute($request, function (): void {});
+        $validation->execute($request, function (): void {
+        });
     }
 
     public static function provideRequest(): iterable

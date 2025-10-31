@@ -21,7 +21,7 @@ class ExceptionMiddleware implements Middleware
     {
         try {
             return $next($command);
-        } catch (ClientExceptionInterface|SerializerException $exception) {
+        } catch (ClientExceptionInterface | SerializerException $exception) {
             throw new UnavailableException($exception->getMessage(), 0, $exception);
         } catch (ValidationException $exception) {
             throw new RequestException($exception->getMessage(), 0, $exception);

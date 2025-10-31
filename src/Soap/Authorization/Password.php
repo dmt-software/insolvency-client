@@ -10,7 +10,6 @@ class Password
         #[JMS\Type('string')]
         #[JMS\XmlValue(cdata: false)]
         public string $password,
-
         #[JMS\SerializedName('Type')]
         #[JMS\Type('string')]
         #[JMS\XmlAttribute]

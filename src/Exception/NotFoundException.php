@@ -11,5 +11,4 @@ use RuntimeException;
  */
 class NotFoundException extends RuntimeException implements Exception
 {
-
 }

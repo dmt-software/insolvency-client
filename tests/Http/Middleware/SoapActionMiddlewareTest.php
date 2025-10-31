@@ -41,8 +41,7 @@ class SoapActionMiddlewareTest extends TestCase
 
         $envelope = new SimpleXMLElement('<soap:Envelope 
             xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
-            xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing"></soap:Envelope>'
-        );
+            xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing"></soap:Envelope>');
         $header = $envelope->addChild('Header', null, 'http://schemas.xmlsoap.org/soap/envelope/');
         $header->addChild('Action', 'TheSoapActionForRequest', 'http://schemas.xmlsoap.org/ws/2004/08/addressing');
 

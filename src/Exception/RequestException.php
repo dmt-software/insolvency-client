@@ -11,5 +11,4 @@ use InvalidArgumentException;
  */
 class RequestException extends InvalidArgumentException implements Exception
 {
-
 }

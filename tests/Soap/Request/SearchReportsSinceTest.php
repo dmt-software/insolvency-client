@@ -16,15 +16,16 @@ class SearchReportsSinceTest extends TestCase
         $this->expectException(ValidationException::class);
 
         $validation = new ValidationMiddleware();
-        $validation->execute($request, function (): void {});
+        $validation->execute($request, function (): void {
+        });
     }
 
     public static function provideRequest(): iterable
     {
         $requests = [
-            'empty request' => ['datetimeFrom'=> null, 'datetimeTo' => null],
-            'empty start date' => ['datetimeFrom'=> null, 'datetimeTo' => '2015-04-05'],
-            'empty end date' => ['datetimeFrom'=> '2015-05-04', 'datetimeTo' => null],
+            'empty request' => ['datetimeFrom' => null, 'datetimeTo' => null],
+            'empty start date' => ['datetimeFrom' => null, 'datetimeTo' => '2015-04-05'],
+            'empty end date' => ['datetimeFrom' => '2015-05-04', 'datetimeTo' => null],
         ];
 
         foreach ($requests as $request) {

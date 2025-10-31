@@ -14,8 +14,12 @@ class VerwijderdePublicatieLijst
     #[JMS\XmlAttribute]
     public null|DateTime $extractiedatum = null;
 
-    /** @var array<VerwijderdeInsolventie> $verwijderdeInsolventie */
     #[JMS\Type('array<DMT\Insolvency\Model\VerwijderdeInsolventie>')]
-    #[JMS\XmlList(entry: 'verwijderdeInsolventie', inline: true, namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01')]
+    #[JMS\XmlList(
+        entry: 'verwijderdeInsolventie',
+        inline: true,
+        namespace: 'http://www.rechtspraak.nl/namespaces/inspubber01'
+    )]
+    /** @var array<VerwijderdeInsolventie> $verwijderdeInsolventie */
     public null|array $verwijderdeInsolventie = null;
 }

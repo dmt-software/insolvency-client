@@ -9,7 +9,6 @@ use JMS\Serializer\XmlSerializationVisitor;
 
 final readonly class SoapAddressingEventSubscriber implements EventSubscriberInterface
 {
-
     public function __construct(
         private string $action = 'http://www.rechtspraak.nl/namespaces/cir01/%s',
         private string $endPoint = 'https://webservice.rechtspraak.nl/cir.asmx',
@@ -39,7 +38,8 @@ final readonly class SoapAddressingEventSubscriber implements EventSubscriberInt
         $query = '//*[local-name()="Action" and namespace-uri()="http://schemas.xmlsoap.org/ws/2004/08/addressing"]';
         $namespace = $document->lookupNamespaceUri('soap');
 
-        if ($context->getDepth() > 0
+        if (
+            $context->getDepth() > 0
             || $document->getElementsByTagNameNS($namespace, 'Body')->length == 0
             || $document->getElementsByTagNameNS($namespace, 'Header')->length == 0
             || $xpath->query($query)->length > 0

@@ -11,5 +11,4 @@ use InvalidArgumentException;
  */
 class AuthorizationException extends InvalidArgumentException implements Exception
 {
-
 }

@@ -17,11 +17,17 @@ class UsernameToken
 
     #[JMS\SerializedName('Username')]
     #[JMS\Type(Username::class)]
-    #[JMS\XmlElement(cdata: false, namespace: 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd')]
+    #[JMS\XmlElement(
+        cdata: false,
+        namespace: 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd'
+    )]
     public null|Username $username = null;
 
     #[JMS\SerializedName('Password')]
     #[JMS\Type(Password::class)]
-    #[JMS\XmlElement(cdata: false, namespace: 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd')]
+    #[JMS\XmlElement(
+        cdata: false,
+        namespace: 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd'
+    )]
     public null|Password $password = null;
 }

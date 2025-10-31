@@ -17,6 +17,7 @@ class SearchRemovedSinceTest extends TestCase
         $this->expectException(ValidationException::class);
 
         $validation = new ValidationMiddleware();
-        $validation->execute(new SearchRemovedSince(), function (): void {});
+        $validation->execute(new SearchRemovedSince(), function (): void {
+        });
     }
 }
