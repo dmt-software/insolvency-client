@@ -297,7 +297,6 @@ final readonly class Client
             return new GetReportHandler(
                 $this->config,
                 new RequestHandler($this->client, $exceptionMiddleware),
-                $this->requestFactory
             );
         }
 
